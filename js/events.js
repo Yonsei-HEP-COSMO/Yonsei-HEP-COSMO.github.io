@@ -20,6 +20,8 @@
     10
   );
 
+  const currentMonth = Math.floor(today / 100);
+
   document.querySelectorAll("[data-event-section]").forEach((section) => {
     const list = section.querySelector("[data-event-list]");
     if (!list) {
@@ -33,7 +35,10 @@
     const matching = items.filter((item) => {
       const endDate = item.dataset.endDate || item.dataset.startDate;
       const eventEnd = parseCalendarDate(endDate);
-      return mode === "upcoming" ? eventEnd >= today : eventEnd < today;
+      const eventStart = parseCalendarDate(item.dataset.startDate);
+      return mode === "upcoming"
+        ? eventEnd >= today && Math.floor(eventStart / 100) <= currentMonth
+        : eventEnd < today;
     });
 
     if (mode === "upcoming") {
